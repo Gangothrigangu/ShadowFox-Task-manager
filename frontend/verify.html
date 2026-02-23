@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ShadowFox • Verify OTP</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+background: linear-gradient(135deg,#667eea,#764ba2,#6B8DD6);
+}
+
+/* Glass Card */
+
+.card{
+
+width:380px;
+
+background: rgba(255,255,255,0.12);
+
+backdrop-filter: blur(20px);
+
+border-radius:20px;
+
+padding:40px;
+
+box-shadow:0 10px 40px rgba(0,0,0,0.25);
+
+text-align:center;
+
+color:white;
+
+animation: fadeIn 0.6s ease;
+
+}
+
+/* Logo */
+
+.logo{
+
+font-size:28px;
+font-weight:700;
+margin-bottom:10px;
+
+background: linear-gradient(90deg,#00f5a0,#00d9f5);
+
+background-clip:text;
+-webkit-background-clip:text;
+
+color:transparent;
+-webkit-text-fill-color:transparent;
+
+}
+
+/* Title */
+
+.title{
+
+font-size:20px;
+
+margin-bottom:25px;
+
+opacity:0.9;
+
+}
+
+/* Input */
+
+input{
+
+width:100%;
+
+padding:12px;
+
+border:none;
+
+border-radius:8px;
+
+margin-bottom:20px;
+
+font-size:15px;
+
+outline:none;
+
+}
+
+/* Button */
+
+button{
+
+width:100%;
+
+padding:12px;
+
+border:none;
+
+border-radius:8px;
+
+font-size:15px;
+
+font-weight:600;
+
+cursor:pointer;
+
+background: linear-gradient(90deg,#00f5a0,#00d9f5);
+
+color:#003;
+
+transition:0.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+}
+
+/* Info text */
+
+.info{
+
+margin-top:15px;
+
+font-size:13px;
+
+opacity:0.8;
+
+}
+
+/* Animation */
+
+@keyframes fadeIn{
+
+from{
+opacity:0;
+transform:translateY(20px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="logo">ShadowFox</div>
+
+<div class="title">Verify your OTP</div>
+
+<input type="text" id="otp" placeholder="Enter 6-digit OTP">
+
+<button onclick="verifyOTP()">Verify Account</button>
+
+<div class="info">
+Check your email for OTP
+</div>
+
+</div>
+
+
+<script>
+
+const email = localStorage.getItem("email");
+
+if(!email){
+
+alert("No email found. Please login again.");
+
+window.location.href="login.html";
+
+}
+
+async function verifyOTP(){
+
+const otp = document.getElementById("otp").value;
+
+if(!otp){
+
+alert("Enter OTP");
+
+return;
+
+}
+
+const res = await fetch("http://localhost:5000/verify-otp",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+email,
+otp
+})
+
+});
+
+const data = await res.text();
+
+if(data==="Login successful"){
+
+alert("Login successful!");
+
+window.location.href="dashboard.html";
+
+}else{
+
+alert(data);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

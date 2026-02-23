@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>ShadowFox • Task Manager</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+
+background: linear-gradient(135deg,#667eea,#764ba2,#6B8DD6);
+
+}
+
+/* MAIN CARD */
+
+.container{
+
+background: rgba(255,255,255,0.12);
+
+backdrop-filter: blur(15px);
+
+padding:40px;
+border-radius:20px;
+
+width:400px;
+
+text-align:center;
+
+box-shadow:0 10px 40px rgba(0,0,0,0.2);
+
+}
+
+/* LOGO */
+
+.logo{
+
+font-size:36px;
+font-weight:800;
+margin-bottom:10px;
+
+background: linear-gradient(90deg,#00f5a0,#00d9f5);
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent;
+
+}
+
+/* SUBTITLE */
+
+.subtitle{
+
+color:white;
+opacity:0.9;
+margin-bottom:30px;
+
+}
+
+/* BUTTON */
+
+button{
+
+width:100%;
+padding:12px;
+margin-top:10px;
+
+border:none;
+border-radius:8px;
+
+font-size:16px;
+font-weight:600;
+
+cursor:pointer;
+
+transition:0.3s;
+
+}
+
+/* LOGIN BUTTON */
+
+.login-btn{
+
+background:#00c6ff;
+color:white;
+
+}
+
+.login-btn:hover{
+
+background:#0094cc;
+
+}
+
+/* REGISTER BUTTON */
+
+.register-btn{
+
+background:#00f5a0;
+color:black;
+
+}
+
+.register-btn:hover{
+
+background:#00c98a;
+
+}
+
+/* FOOTER */
+
+.footer{
+
+margin-top:20px;
+color:white;
+opacity:0.7;
+font-size:13px;
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="logo">ShadowFox</div>
+
+<div class="subtitle">
+Smart Task Manager for Productivity
+</div>
+
+<button class="login-btn" onclick="goLogin()">
+Login to your account
+</button>
+
+<button class="register-btn" onclick="goRegister()">
+Create new account
+</button>
+
+<div class="footer">
+ShadowFox © 2026
+</div>
+
+</div>
+
+<script>
+
+function goLogin(){
+
+window.location.href="login.html";
+
+}
+
+function goRegister(){
+
+window.location.href="register.html";
+
+}
+
+</script>
+
+</body>
+</html>

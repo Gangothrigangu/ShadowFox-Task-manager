@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+
+<h2>Register</h2>
+
+<input type="email" id="email" placeholder="Email">
+
+<button onclick="register()">Register</button>
+
+<span class="link" onclick="goLogin()">Already have account? Login</span>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+async function register() {
+
+    const email = document.getElementById("email").value;
+
+    const res = await fetch("http://localhost:5000/register", {
+
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email })
+
+    });
+
+    const text = await res.text();
+
+    localStorage.setItem("email", email);
+
+    document.getElementById("message").innerText = text;
+
+    if(text === "OTP sent") {
+
+        window.location.href = "verify.html";
+
+    }
+
+}
+
+function goLogin() {
+
+    window.location.href = "login.html";
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+
+<h2>Login</h2>
+
+<input type="email" id="email" placeholder="Email">
+
+<button onclick="login()">Send OTP</button>
+
+<span class="link" onclick="goRegister()">Create account</span>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+async function login() {
+
+    const email = document.getElementById("email").value;
+
+    const res = await fetch("http://localhost:5000/send-otp", {
+
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email })
+
+    });
+
+    const text = await res.text();
+
+    localStorage.setItem("email", email);
+
+    document.getElementById("message").innerText = text;
+
+    if(text.includes("OTP sent")) {
+
+        window.location.href = "verify.html";
+
+    }
+
+}
+
+function goRegister() {
+
+    window.location.href = "register.html";
+
+}
+
+</script>
+
+</body>
+</html>
